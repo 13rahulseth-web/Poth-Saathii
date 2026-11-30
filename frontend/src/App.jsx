@@ -109,6 +109,8 @@ export default function App() {
         const formData = new FormData();
         formData.append("location", reportLoc);
         formData.append("detail", reportDetail);
+        formData.append("lat", lat);
+        formData.append("lng", lng);
         if (reportFile) formData.append("file", reportFile);
         await axios.post(`${API_BASE_URL}/api/verify-flood-photo`, formData);
       } else {
@@ -262,7 +264,7 @@ export default function App() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <strong>🚨 {f.location}</strong>
                   <span style={{ fontSize: "10px", background: "#065f46", color: "#a7f3d0", padding: "2px 6px", borderRadius: "4px" }}>
-                    AI VERIFIED
+                    VERIFIED
                   </span>
                 </div>
                 <div style={{ color: "#fda4af", marginTop: "3px" }}>{f.depth}</div>
@@ -275,7 +277,7 @@ export default function App() {
         {/* Quick Crowdsourced Report Form */}
         <form onSubmit={handleReport} style={{ marginTop: "18px", paddingTop: "14px", borderTop: "1px solid #334155" }}>
           <h4 style={{ margin: "0 0 8px 0", fontSize: "13px" }}>
-            {mode === "flood" ? "+ Report Waterlogging (AI Photo Check)" : "+ Update Stand Queue / Cut-Point"}
+            {mode === "flood" ? "+ Report Waterlogging (Photo evidence)" : "+ Update Stand Queue / Cut-Point"}
           </h4>
           <input
             placeholder={mode === "flood" ? "Street / Crossing name" : "Stand name (e.g., Gariahat)"}
